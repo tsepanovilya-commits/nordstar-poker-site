@@ -1,0 +1,49 @@
+name: Sync schedule and deploy site
+
+on:
+  schedule:
+    # Каждые 15 минут с 12:00 до 23:45 МСК. GitHub cron работает в UTC.
+    - cron: "*/15 9-20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nordstar-production-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Sync public schedule from PokerSystem
+        run: node sync-schedule.mjs
+      - name: Build and verify static site
+        run: node build.mjs
+        env:
+          SITE_URL: https://nordstarpoker.ru
+      - name: Upload dist to Timeweb over FTP
+        run: python3 scripts/deploy-ftp.py dist /public_html
+        env:
+          FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
+          FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
+      - name: Keep future scheduled runs enabled
+        if: github.event_name == 'schedule'
+        run: |
+          month="$(date -u +%Y-%m)"
+          current="$(cat .github/last-activity.txt 2>/dev/null || true)"
+          if [ "$current" != "$month" ]; then
+            printf '%s\n' "$month" > .github/last-activity.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/last-activity.txt
+            git commit -m "Keep scheduled site sync active"
+            git push
+          fi
