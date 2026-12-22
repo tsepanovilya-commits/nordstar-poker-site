@@ -1,0 +1,29 @@
+# NORD STAR POKER - canonical HTTPS host, error page and static caching.
+RewriteEngine On
+RewriteBase /
+
+# www -> apex, including requests that arrive over HTTPS.
+RewriteCond %{HTTP_HOST} ^www\.nordstarpoker\.ru$ [NC]
+RewriteRule ^ https://nordstarpoker.ru%{REQUEST_URI} [R=301,L,NE,QSA]
+
+# Plain HTTP -> HTTPS. Timeweb terminates TLS at its front proxy and may expose
+# X-HTTPS=1 (older setups also use X-Forwarded-Proto=https), so accept both.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-HTTPS} !=1
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://nordstarpoker.ru%{REQUEST_URI} [R=301,L,NE,QSA]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(?:html|xml|txt|json|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(?:css|js|png|jpg|jpeg|svg|webp|woff2|ico)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>

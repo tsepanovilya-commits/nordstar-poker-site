@@ -493,6 +493,12 @@ function writeOutput(targetDir) {
   }
 
   fs.cpSync(path.join(SRC, "assets"), path.join(targetDir, "assets"), { recursive: true });
+  // Серверные правила для фактического хостинга Timeweb (Apache .htaccess):
+  // 301 www/http → https://nordstarpoker.ru, страница 404 и базовые заголовки.
+  const staticDir = path.join(SRC, "static");
+  if (fs.existsSync(staticDir)) {
+    fs.cpSync(staticDir, targetDir, { recursive: true, force: true });
+  }
 
   const sitemapUrls = indexablePages
     .map((page) => {
