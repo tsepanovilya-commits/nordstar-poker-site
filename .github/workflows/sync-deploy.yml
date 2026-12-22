@@ -5,9 +5,16 @@ on:
     # Каждые 15 минут. GitHub cron работает в UTC; сайт обновляется круглосуточно.
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: "Проверить уведомление о сбое (сайт не публикуется)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: nordstar-production-sync
@@ -19,6 +26,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Simulate failure for alert testing
+        if: ${{ inputs.simulate_failure }}
+        run: |
+          echo "Тестовый сбой: проверяем уведомление администратора. Публикация пропущена."
+          exit 1
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -47,3 +59,21 @@ jobs:
             git commit -m "Keep scheduled site sync active"
             git push
           fi
+      - name: Close alert after successful recovery
+        if: success()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: node scripts/github-alert.mjs recover
+      - name: Open GitHub alert on failure
+        if: failure()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: node scripts/github-alert.mjs fail "Сбой автообновления сайта NORD STAR" "Синхронизация, сборка, проверка или загрузка на хостинг завершились с ошибкой. Предыдущая версия сайта на хостинге сохранена; устаревшие остатки мест скрываются в браузере."

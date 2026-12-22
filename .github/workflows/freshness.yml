@@ -1,0 +1,47 @@
+name: Independent freshness check
+
+on:
+  schedule:
+    # Независимо от сборки: дважды в час, со сдвигом от цикла публикации.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nordstar-live-freshness
+  cancel-in-progress: true
+
+jobs:
+  check-live-freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check age of schedule-status.json on the live site
+        env:
+          LIVE_URL: https://nordstarpoker.ru
+        run: node check-freshness.mjs
+      - name: Close alert after freshness recovered
+        if: success()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: node scripts/github-alert.mjs recover
+      - name: Open GitHub alert on stale or unavailable site
+        if: failure()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: node scripts/github-alert.mjs fail "Расписание на сайте устарело или недоступно" "Независимая проверка не смогла подтвердить свежесть данных на https://nordstarpoker.ru. Устаревшие остатки мест скрываются в браузере. Проверьте планировщик GitHub Actions, журнал этого запуска, PokerSystem и доступность сайта."
