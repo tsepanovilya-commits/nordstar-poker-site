@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T23:51:14.991Z",
+  "updatedAt": "2026-12-22T03:40:12.754Z",
   "source": "PokerSystem",
   "sourceSite": "https://nord-star-poker.pokersystem.ru/site",
   "sourceApi": "https://nord-star-poker.pokersystem.ru/php.php",
@@ -21,16 +21,16 @@
       "priceReentry": 700,
       "priceAddon": 700,
       "description": "Особый ритм первой раздачи каждого уровня. Вход бесплатный.",
-      "seatsTaken": 12,
+      "seatsTaken": 13,
       "seatsTotal": 40,
-      "seatsFree": 28,
+      "seatsFree": 27,
       "isFull": false,
       "registrationOpen": true,
       "regClosed": false,
       "isLive": false,
       "status": "upcoming",
       "sourceStatus": "upcoming",
-      "lastSyncedAt": "2026-12-21T23:51:14.991Z",
+      "lastSyncedAt": "2026-12-22T03:40:12.754Z",
       "inLatestFeed": true
     },
     {
@@ -57,7 +57,7 @@
       "isLive": false,
       "status": "upcoming",
       "sourceStatus": "upcoming",
-      "lastSyncedAt": "2026-12-21T23:51:14.991Z",
+      "lastSyncedAt": "2026-12-22T03:40:12.754Z",
       "inLatestFeed": true
     },
     {
@@ -84,7 +84,7 @@
       "isLive": false,
       "status": "upcoming",
       "sourceStatus": "upcoming",
-      "lastSyncedAt": "2026-12-21T23:51:14.991Z",
+      "lastSyncedAt": "2026-12-22T03:40:12.754Z",
       "inLatestFeed": true
     },
     {
@@ -111,7 +111,7 @@
       "isLive": false,
       "status": "upcoming",
       "sourceStatus": "upcoming",
-      "lastSyncedAt": "2026-12-21T23:51:14.991Z",
+      "lastSyncedAt": "2026-12-22T03:40:12.754Z",
       "inLatestFeed": true
     },
     {
@@ -129,16 +129,16 @@
       "priceReentry": 1000,
       "priceAddon": 1000,
       "description": "Размеренный техасский холдем для вдумчивой игры.",
-      "seatsTaken": 1,
+      "seatsTaken": 2,
       "seatsTotal": 40,
-      "seatsFree": 39,
+      "seatsFree": 38,
       "isFull": false,
       "registrationOpen": true,
       "regClosed": false,
       "isLive": false,
       "status": "upcoming",
       "sourceStatus": "upcoming",
-      "lastSyncedAt": "2026-12-21T23:51:14.991Z",
+      "lastSyncedAt": "2026-12-22T03:40:12.754Z",
       "inLatestFeed": true
     },
     {
@@ -165,7 +165,7 @@
       "isLive": false,
       "status": "upcoming",
       "sourceStatus": "upcoming",
-      "lastSyncedAt": "2026-12-21T23:51:14.991Z",
+      "lastSyncedAt": "2026-12-22T03:40:12.754Z",
       "inLatestFeed": true
     }
   ]
