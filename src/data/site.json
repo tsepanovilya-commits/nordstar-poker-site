@@ -1,0 +1,68 @@
+{
+  "name": "NORD STAR POKER",
+  "url": "https://nordstarpoker.ru",
+  "allowedHosts": ["nordstarpoker.ru"],
+  "defaultTitle": "Покерный клуб в Архангельске — NORD STAR POKER",
+  "description": "Живые турниры по техасскому холдему в Архангельске. Первый визит — бесплатно, обучение с нуля, можно прийти одному. Урицкого, 50к1. Расписание и запись.",
+  "locale": "ru_RU",
+  "language": "ru-RU",
+  "timezone": "Europe/Moscow",
+  "themeColor": "#0E1B2C",
+  "phoneDisplay": "+7 (993) 487-28-02",
+  "phoneHref": "tel:+79934872802",
+  "address": {
+    "display": "Архангельск, ул. Урицкого, 50к1",
+    "street": "ул. Урицкого, 50к1",
+    "locality": "Архангельск",
+    "region": "Архангельская область",
+    "country": "RU",
+    "entrance": "вход со стороны ул. Урицкого",
+    "mapNote": "В Яндекс Картах клуб отмечен по адресу просп. Обводный канал, 6 — это то же здание с двумя адресами."
+  },
+  "geo": {
+    "latitude": 64.535878,
+    "longitude": 40.566651,
+    "source": "Карточка Яндекс Карт, 22.12.2026"
+  },
+  "mapFacts": {
+    "nearestStop": "Обводный канал / Улица Урицкого",
+    "nearestStopDistanceMeters": 14,
+    "bikeParking": true,
+    "wheelchairAccessible": false,
+    "parkingNote": "Отдельная парковка клубом не заявлена — уточните у администратора."
+  },
+  "schedule": {
+    "maxAvailabilityAgeMinutes": 30,
+    "syncIntervalMinutes": 15,
+    "freshnessAlertMinutes": 45
+  },
+  "hours": [
+    {
+      "label": "Пн–Пт",
+      "value": "18:30–00:00",
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "18:30",
+      "closes": "00:00"
+    },
+    {
+      "label": "Сб–Вс",
+      "value": "16:30–00:00",
+      "days": ["Saturday", "Sunday"],
+      "opens": "16:30",
+      "closes": "00:00"
+    }
+  ],
+  "booking": {
+    "base": "https://nord-star-poker.pokersystem.ru/",
+    "ref": "ZCAJTKL"
+  },
+  "links": {
+    "vk": "https://vk.ru/club243173166",
+    "telegram": "https://t.me/nord_star_poker",
+    "telegramAdmin": "https://t.me/third_from_right",
+    "instagram": "https://www.instagram.com/nord_star_poker/",
+    "yandexMaps": "https://yandex.ru/maps/org/nord_star/237307139352/",
+    "yandexRouteFromSeverodvinsk": "https://yandex.ru/maps/?rtext=64.563000%2C39.830000~64.535878%2C40.566651&rtt=auto"
+  },
+  "ogImage": "/assets/og/og-home.png"
+}

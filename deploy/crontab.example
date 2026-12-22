@@ -1,0 +1,20 @@
+# NORD STAR POKER — пример заданий cron на Linux-хосте.
+# Часовой пояс хоста желательно Europe/Moscow.
+# Все команды выполняются из каталога сайта.
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# Синхронизация PokerSystem → сборка → проверка → публикация.
+*/15 * * * * cd /srv/nordstar-site && /usr/bin/node update.mjs >> /var/log/nordstar-update.log 2>&1
+
+# Независимая проверка свежести: запускается отдельно от update.
+# Если планировщик остановился, check-freshness уведомит администратора.
+7-59/15 * * * * cd /srv/nordstar-site && /usr/bin/node check-freshness.mjs >> /var/log/nordstar-freshness.log 2>&1
+
+# Переменные для уведомлений и публикации задавайте в защищённом env-файле
+# или в systemd EnvironmentFile, а не прямо в crontab:
+#   DEPLOY_COMMAND='rsync -az --delete dist/ user@host:/srv/nordstar-site/dist/'
+#   ALERT_WEBHOOK_URL='https://...'
+#   TELEGRAM_BOT_TOKEN='...'
+#   ADMIN_CHAT_ID='...'

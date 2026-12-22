@@ -1,0 +1,18 @@
+{
+  "name": "nordstar-poker-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync-schedule.mjs",
+    "build": "node build.mjs",
+    "build:live": "node sync-schedule.mjs && node build.mjs",
+    "update": "node update.mjs",
+    "scheduler": "node scheduler.mjs",
+    "check:freshness": "node check-freshness.mjs",
+    "verify": "node scripts/verify-dist.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
+    "serve": "node serve.mjs",
+    "test": "node --test"
+  }
+}
