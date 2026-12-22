@@ -2,8 +2,8 @@ name: Sync schedule and deploy site
 
 on:
   schedule:
-    # Каждые 15 минут с 12:00 до 23:45 МСК. GitHub cron работает в UTC.
-    - cron: "*/15 9-20 * * *"
+    # Каждые 15 минут. GitHub cron работает в UTC; сайт обновляется круглосуточно.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
